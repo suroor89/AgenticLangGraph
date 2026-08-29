@@ -1,0 +1,84 @@
+🐍 Python                                         |                                      |
+| Command                                         | Purpose                              |
+| ----------------------------------------------- | ------------------------------------ |
+| `python --version`                              | Show active Python version           |
+| `which python`                                  | Show Python executable path          |
+| `which python3`                                 | Show `python3` path                  |
+| `python -c "import sys; print(sys.executable)"` | Show exact Python being used         |
+| `uv python list`                                | List Python versions available to uv |
+| `uv python install 3.14.7`                      | Install Python 3.14.7                |
+| `uv python pin 3.14.7`                          | Pin project to Python 3.14.7         |
+
+📦 uv / Virtual Environment   |                                       |
+| --------------------------- | ------------------------------------- |
+| `uv venv --python 3.14.7`   | Create venv with Python 3.14.7        |
+| `source .venv/bin/activate` | Activate venv                         |
+| `deactivate`                | Deactivate venv                       |
+| `rm -rf .venv`              | Delete venv                           |
+| `uv sync`                   | Install project dependencies          |
+| `uv add <package>`          | Add dependency to project             |
+| `uv remove <package>`       | Remove dependency                     |
+| `uv pip install <package>`  | Install package into current venv     |
+| `uv pip list`               | List installed packages               |
+| `uv run <command>`          | Run command using project environment |
+| `uv run python --version`   | Check Python used by uv               |
+
+📓 Jupyter / VS Code
+| Command                                                             | Purpose                         |
+| ------------------------------------------------------------------- | ------------------------------- |
+| `uv add ipykernel`                                                  | Add Jupyter kernel package      |
+| `uv run python -m ipykernel install --user --name AgenticLangGraph` | Register venv as Jupyter kernel |
+| `jupyter kernelspec list`                                           | List Jupyter kernels            |
+
+🦜 LangGraph
+| Command                                    | Purpose                      |
+| ------------------------------------------ | ---------------------------- |
+| `langgraph --version`                      | Show LangGraph CLI version   |
+| `langgraph dev`                            | Start development server     |
+| `uv run langgraph dev`                     | Start using uv's environment |
+| `Ctrl+C`                                   | Stop LangGraph server        |
+| `which langgraph`                          | Show LangGraph executable    |
+| `uv pip install -U "langgraph-cli[inmem]"` | Install/update LangGraph CLI |
+
+
+🔍 Processes / Ports
+| Command                    | Purpose                      |
+| -------------------------- | ---------------------------- |
+| `ps aux \| grep langgraph` | Find LangGraph process       |
+| `ps aux \| grep python`    | Find Python processes        |
+| `lsof -i :8123`            | Check what's using port 8123 |
+| `kill <PID>`               | Stop process                 |
+| `kill -9 <PID>`            | Force-stop process           |
+
+
+⚙️ Environment Variables
+| Command                                                              | Purpose                                    |
+| -------------------------------------------------------------------- | ------------------------------------------ |
+| `cat .env`                                                           | Display `.env` contents ⚠️ exposes secrets |
+| `echo $LANGSMITH_API_KEY`                                            | Check LangSmith key                        |
+| `env \| grep LANGSMITH`                                              | Show LangSmith variables                   |
+| `python -c "import os; print(bool(os.getenv('LANGSMITH_API_KEY')))"` | Check if key is loaded without exposing it |
+
+📁 Project inspection
+| Command                                    | Purpose                           |
+| ------------------------------------------ | --------------------------------- |
+| `pwd`                                      | Show current directory            |
+| `ls`                                       | List files                        |
+| `ls -la`                                   | List files including hidden files |
+| `cat .python-version`                      | Show Python version pin           |
+| `cat pyproject.toml`                       | Show project configuration        |
+| `grep -n "requires-python" pyproject.toml` | Check Python requirement          |
+| `grep -n "python" pyproject.toml`          | Find Python settings              |
+
+
+⭐ Most useful for your current project
+uv python list
+uv python pin 3.14.7
+rm -rf .venv
+uv venv --python 3.14.7
+source .venv/bin/activate
+uv sync
+uv run python --version
+uv pip install -U "langgraph-cli[inmem]"
+uv run langgraph dev
+

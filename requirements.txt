@@ -4,6 +4,8 @@ langchain
 langsmith
 python-dotenv
 langchain-groq
+langchain-mcp-adapters
+mcp
 langchain-tavily
 langchain-community
 langgraph-cli[inmem]
